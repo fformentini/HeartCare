@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0B5E6B" />
+  <meta name="description" content="HeartCare Pet — Proteja o coração do seu melhor amigo contra a dirofilariose." />
+  <title>HeartCare Pet</title>
+
+  <!-- PWA Manifest inline -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       TELA 1 — HOME
+  ════════════════════════════════ -->
+  <section class="screen active" id="screen-home">
+    <div class="home-bg-blob blob-1"></div>
+    <div class="home-bg-blob blob-2"></div>
+
+    <div class="home-header">
+      <div class="logo-badge">
+        <span class="logo-icon">🐾</span>
+      </div>
+      <h1 class="app-name">HeartCare<span class="accent">Pet</span></h1>
+      <p class="tagline">Proteja o coração do seu<br/><strong>melhor amigo</strong></p>
+    </div>
+
+    <div class="hero-illustration" aria-hidden="true">
+      <div class="heart-pulse">
+        <svg viewBox="0 0 100 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="heart-svg">
+          <path d="M50 80 C50 80 10 52 10 28 C10 14 20 6 32 8 C40 9 47 16 50 22 C53 16 60 9 68 8 C80 6 90 14 90 28 C90 52 50 80 50 80Z" fill="url(#heartGrad)" />
+          <defs>
+            <linearGradient id="heartGrad" x1="10" y1="8" x2="90" y2="80">
+              <stop offset="0%" stop-color="#FF6B8A"/>
+              <stop offset="100%" stop-color="#D63460"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="dog-emoji">&#128054;</span>
+      </div>
+      <div class="pulse-ring r1"></div>
+      <div class="pulse-ring r2"></div>
+    </div>
+
+    <nav class="home-nav" aria-label="Menu principal">
+      <button class="nav-card" data-target="screen-what" aria-label="O que é Dirofilariose">
+        <span class="nav-icon">🦠</span>
+        <div class="nav-text">
+          <span class="nav-title">O que é?</span>
+          <span class="nav-sub">Entenda a doença</span>
+        </div>
+        <span class="nav-arrow">›</span>
+      </button>
+
+      <button class="nav-card" data-target="screen-transmission" aria-label="Como é transmitida">
+        <span class="nav-icon">🦟</span>
+        <div class="nav-text">
+          <span class="nav-title">Transmissão</span>
+          <span class="nav-sub">Como acontece</span>
+        </div>
+        <span class="nav-arrow">›</span>
+      </button>
+
+      <button class="nav-card" data-target="screen-symptoms" aria-label="Sintomas">
+        <span class="nav-icon">🩺</span>
+        <div class="nav-text">
+          <span class="nav-title">Sintomas</span>
+          <span class="nav-sub">Sinais de alerta</span>
+        </div>
+        <span class="nav-arrow">›</span>
+      </button>
+
+      <button class="nav-card" data-target="screen-risk" aria-label="Teste de risco">
+        <span class="nav-icon">📋</span>
+        <div class="nav-text">
+          <span class="nav-title">Teste de Risco</span>
+          <span class="nav-sub">Avalie seu pet</span>
+        </div>
+        <span class="nav-arrow">›</span>
+      </button>
+
+      <button class="nav-card" data-target="screen-prevention" aria-label="Prevenção">
+        <span class="nav-icon">🛡️</span>
+        <div class="nav-text">
+          <span class="nav-title">Prevenção</span>
+          <span class="nav-sub">Como proteger</span>
+        </div>
+        <span class="nav-arrow">›</span>
+      </button>
+
+      <button class="nav-card nav-card--urgent" data-target="screen-vet" aria-label="Quando ir ao veterinário">
+        <span class="nav-icon">🏥</span>
+        <div class="nav-text">
+          <span class="nav-title">Veterinário</span>
+          <span class="nav-sub">Quando buscar ajuda</span>
+        </div>
+        <span class="nav-arrow">›</span>
+      </button>
+    </nav>
+
+    <footer class="home-footer">
+      <p>Informações baseadas em diretrizes veterinárias oficiais</p>
+    </footer>
+  </section>
+
+  <!-- ════════════════════════════════
+       TELA 2 — O QUE É
+  ════════════════════════════════ -->
+  <section class="screen" id="screen-what">
+    <div class="screen-header teal">
+      <button class="btn-back" data-target="screen-home" aria-label="Voltar">‹</button>
+      <h2>O que é Dirofilariose?</h2>
+    </div>
+
+    <div class="screen-body">
+      <div class="info-hero">
+        <div class="worm-graphic" aria-hidden="true">🫀</div>
+        <p class="info-lead">
+          A <strong>dirofilariose</strong> é uma doença parasitária grave causada pelo verme
+          <em>Dirofilaria immitis</em>, que vive no coração e nos pulmões dos cães.
+        </p>
+      </div>
+
+      <div class="card-list">
+        <div class="info-card animate-in" style="--delay:0.1s">
+          <span class="info-card-icon">🐛</span>
+          <div>
+            <h3>O Parasita</h3>
+            <p>O <em>Dirofilaria immitis</em> é um verme filiforme que pode atingir até <strong>30 cm de comprimento</strong> e vive alojado no coração direito e artérias pulmonares do cão.</p>
+          </div>
+        </div>
+
+        <div class="info-card animate-in" style="--delay:0.2s">
+          <span class="info-card-icon">⚠️</span>
+          <div>
+            <h3>Por que é perigosa?</h3>
+            <p>Os vermes obstruem o fluxo sanguíneo, sobrecarregando o coração e os pulmões. Sem tratamento, a doença pode ser <strong>fatal</strong>.</p>
+          </div>
+        </div>
+
+        <div class="info-card animate-in" style="--delay:0.3s">
+          <span class="info-card-icon">🌍</span>
+          <div>
+            <h3>No Brasil</h3>
+            <p>A doença é <strong>endêmica</strong> em várias regiões do Brasil, especialmente em áreas litorâneas, pantaneiras e de clima quente e úmido, onde mosquitos são mais prevalentes.</p>
+          </div>
+        </div>
+
+        <div class="info-card animate-in" style="--delay:0.4s">
+          <span class="info-card-icon">🐱</span>
+          <div>
+            <h3>Afeta gatos também?</h3>
+            <p>Sim, embora seja menos frequente. Cães são os <strong>hospedeiros naturais</strong> e estão em maior risco. Gatos podem ser infectados, mas costumam ter menos vermes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fact-box">
+        <span>💡</span>
+        <p>A dirofilariose pode ser <strong>completamente prevenida</strong> com medicação mensal adequada — converse com seu veterinário!</p>
+      </div>
+
+      <button class="btn-primary full-width mt-24" data-target="screen-transmission">
+        Ver como é transmitida →
+      </button>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       TELA 3 — TRANSMISSÃO
+  ════════════════════════════════ -->
+  <section class="screen" id="screen-transmission">
+    <div class="screen-header blue">
+      <button class="btn-back" data-target="screen-home" aria-label="Voltar">‹</button>
+      <h2>Como é Transmitida?</h2>
+    </div>
+
+    <div class="screen-body">
+      <p class="section-intro">O mosquito é o <strong>elo central</strong> na transmissão da dirofilariose. Veja como o ciclo funciona:</p>
+
+      <!-- Fluxo de transmissão -->
+      <div class="flow-container">
+
+        <div class="flow-step animate-in" style="--delay:0.1s">
+          <div class="flow-icon-wrap bg-blue">
+            <span class="flow-emoji">🐶</span>
+          </div>
+          <div class="flow-content">
+            <span class="flow-num">1</span>
+            <h3>Cão Infectado</h3>
+            <p>Um cão com dirofilariose possui microfilárias (larvas microscópicas) circulando em seu sangue.</p>
+          </div>
+        </div>
+
+        <div class="flow-connector" aria-hidden="true">
+          <div class="connector-line"></div>
+          <span class="connector-arrow">↓</span>
+        </div>
+
+        <div class="flow-step animate-in" style="--delay:0.2s">
+          <div class="flow-icon-wrap bg-red">
+            <span class="flow-emoji">🦟</span>
+          </div>
+          <div class="flow-content">
+            <span class="flow-num">2</span>
+            <h3>Mosquito Pica o Cão</h3>
+            <p>Ao picar o cão infectado, o mosquito <em>(Culex spp. e outros)</em> ingere as microfilárias junto com o sangue.</p>
+          </div>
+        </div>
+
+        <div class="flow-connector" aria-hidden="true">
+          <div class="connector-line"></div>
+          <span class="connector-arrow">↓</span>
+        </div>
+
+        <div class="flow-step animate-in" style="--delay:0.3s">
+          <div class="flow-icon-wrap bg-orange">
+            <span class="flow-emoji">⏱️</span>
+          </div>
+          <div class="flow-content">
+            <span class="flow-num">3</span>
+            <h3>Larvas Amadurecem</h3>
+            <p>Dentro do mosquito, em <strong>10 a 14 dias</strong>, as microfilárias amadurecem até se tornarem larvas infectantes (L3).</p>
+          </div>
+        </div>
+
+        <div class="flow-connector" aria-hidden="true">
+          <div class="connector-line"></div>
+          <span class="connector-arrow">↓</span>
+        </div>
+
+        <div class="flow-step animate-in" style="--delay:0.4s">
+          <div class="flow-icon-wrap bg-teal">
+            <span class="flow-emoji">💉</span>
+          </div>
+          <div class="flow-content">
+            <span class="flow-num">4</span>
+            <h3>Nova Picada</h3>
+            <p>O mosquito infectado pica um cão saudável e deposita as larvas na pele durante a picada.</p>
+          </div>
+        </div>
+
+        <div class="flow-connector" aria-hidden="true">
+          <div class="connector-line"></div>
+          <span class="connector-arrow">↓</span>
+        </div>
+
+        <div class="flow-step animate-in" style="--delay:0.5s">
+          <div class="flow-icon-wrap bg-purple">
+            <span class="flow-emoji">🩸</span>
+          </div>
+          <div class="flow-content">
+            <span class="flow-num">5</span>
+            <h3>Migração pelas Veias</h3>
+            <p>As larvas penetram na pele, entram na corrente sanguínea e migram até o coração e pulmões, onde crescem e se tornam vermes adultos em <strong>6 meses</strong>.</p>
+          </div>
+        </div>
+
+        <div class="flow-connector" aria-hidden="true">
+          <div class="connector-line"></div>
+          <span class="connector-arrow">↓</span>
+        </div>
+
+        <div class="flow-step flow-step--final animate-in" style="--delay:0.6s">
+          <div class="flow-icon-wrap bg-dark">
+            <span class="flow-emoji">🫀</span>
+          </div>
+          <div class="flow-content">
+            <span class="flow-num">6</span>
+            <h3>Vermes no Coração</h3>
+            <p>Os vermes adultos vivem no coração direito e nas artérias pulmonares, podendo viver por <strong>5 a 7 anos</strong> no hospedeiro.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="fact-box fact-box--warn">
+        <span>🚨</span>
+        <p>A transmissão <strong>não ocorre por contato direto</strong> entre cães — o mosquito é sempre o intermediário obrigatório.</p>
+      </div>
+
+      <button class="btn-primary full-width mt-24" data-target="screen-symptoms">
+        Ver sintomas →
+      </button>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       TELA 4 — SINTOMAS
+  ════════════════════════════════ -->
+  <section class="screen" id="screen-symptoms">
+    <div class="screen-header coral">
+      <button class="btn-back" data-target="screen-home" aria-label="Voltar">‹</button>
+      <h2>Sintomas</h2>
+    </div>
+
+    <div class="screen-body">
+      <p class="section-intro">Marque os sintomas que você observou no seu pet:</p>
+
+      <div class="symptom-intro-note">
+        <span>ℹ️</span>
+        <span>Nos <strong>estágios iniciais</strong>, o cão pode não apresentar nenhum sintoma. A doença evolui com o tempo.</span>
+      </div>
+
+      <!-- Checklist interativo -->
+      <div class="symptom-list" id="symptom-checklist">
+
+        <label class="symptom-item" for="s-fatigue">
+          <input type="checkbox" id="s-fatigue" data-symptom="Cansaço fácil" />
+          <div class="symptom-check-box"></div>
+          <div class="symptom-info">
+            <span class="symptom-name">😴 Cansaço fácil</span>
+            <span class="symptom-desc">O pet se cansa rapidamente em atividades simples</span>
+          </div>
+        </label>
+
+        <label class="symptom-item" for="s-cough">
+          <input type="checkbox" id="s-cough" data-symptom="Tosse" />
+          <div class="symptom-check-box"></div>
+          <div class="symptom-info">
+            <span class="symptom-name">🤧 Tosse persistente</span>
+            <span class="symptom-desc">Tosse frequente, especialmente após exercício</span>
+          </div>
+        </label>
+
+        <label class="symptom-item" for="s-breath">
+          <input type="checkbox" id="s-breath" data-symptom="Falta de ar" />
+          <div class="symptom-check-box"></div>
+          <div class="symptom-info">
+            <span class="symptom-name">😮‍💨 Falta de ar</span>
+            <span class="symptom-desc">Dificuldade respiratória, respiração acelerada</span>
+          </div>
+        </label>
+
+        <label class="symptom-item" for="s-weak">
+          <input type="checkbox" id="s-weak" data-symptom="Fraqueza" />
+          <div class="symptom-check-box"></div>
+          <div class="symptom-info">
+            <span class="symptom-name">😞 Fraqueza e letargia</span>
+            <span class="symptom-desc">Perda de energia, desânimo geral</span>
+          </div>
+        </label>
+
+        <label class="symptom-item" for="s-weight">
+          <input type="checkbox" id="s-weight" data-symptom="Perda de peso" />
+          <div class="symptom-check-box"></div>
+          <div class="symptom-info">
+            <span class="symptom-name">⚖️ Perda de peso</span>
+            <span class="symptom-desc">Emagrecimento sem causa aparente</span>
+          </div>
+        </label>
+
+        <label class="symptom-item" for="s-belly">
+          <input type="checkbox" id="s-belly" data-symptom="Barriga inchada" />
+          <div class="symptom-check-box"></div>
+          <div class="symptom-info">
+            <span class="symptom-name">🫃 Barriga distendida</span>
+            <span class="symptom-desc">Acúmulo de líquido no abdômen (sinal grave)</span>
+          </div>
+        </label>
+
+        <label class="symptom-item" for="s-faint">
+          <input type="checkbox" id="s-faint" data-symptom="Desmaio" />
+          <div class="symptom-check-box"></div>
+          <div class="symptom-info">
+            <span class="symptom-name">💫 Desmaio ou colapso</span>
+            <span class="symptom-desc">Perda de consciência, especialmente ao se exercitar</span>
+          </div>
+        </label>
+
+      </div>
+
+      <!-- Alerta dinâmico -->
+      <div class="symptom-alert hidden" id="symptom-alert" role="alert" aria-live="polite">
+        <div class="alert-icon">⚠️</div>
+        <div class="alert-content">
+          <h3 id="alert-title">Atenção!</h3>
+          <p id="alert-message">Seu pet pode estar em risco. Procure um veterinário.</p>
+        </div>
+      </div>
+
+      <div class="symptom-counter-wrap">
+        <p class="symptom-counter-label">Sintomas marcados:</p>
+        <span class="symptom-counter" id="symptom-count">0</span>
+      </div>
+
+      <button class="btn-primary full-width mt-24" data-target="screen-risk">
+        Fazer teste de risco →
+      </button>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       TELA 5 — TESTE DE RISCO
+  ════════════════════════════════ -->
+  <section class="screen" id="screen-risk">
+    <div class="screen-header green">
+      <button class="btn-back" data-target="screen-home" aria-label="Voltar">‹</button>
+      <h2>Teste de Risco</h2>
+    </div>
+
+    <div class="screen-body">
+      <p class="section-intro">Responda às perguntas abaixo para avaliar o nível de risco do seu pet:</p>
+
+      <div id="quiz-container">
+
+        <!-- Questão 1 -->
+        <div class="quiz-card animate-in" style="--delay:0.1s">
+          <span class="quiz-num">01</span>
+          <h3 class="quiz-question">Seu pet usa antiparasitário preventivo regularmente?</h3>
+          <p class="quiz-hint">Medicamentos mensais como ivermectina, milbemicina ou moxidectina previnem a doença.</p>
+          <div class="quiz-options" data-question="q1">
+            <button class="quiz-btn" data-value="yes" data-question="q1">✅ Sim, mensalmente</button>
+            <button class="quiz-btn" data-value="sometimes" data-question="q1">⚠️ Às vezes / irregular</button>
+            <button class="quiz-btn" data-value="no" data-question="q1">❌ Não usa</button>
+          </div>
+        </div>
+
+        <!-- Questão 2 -->
+        <div class="quiz-card animate-in" style="--delay:0.2s">
+          <span class="quiz-num">02</span>
+          <h3 class="quiz-question">Seu pet vive ou frequenta área com muitos mosquitos?</h3>
+          <p class="quiz-hint">Regiões litorâneas, pantanosas, rurais ou com água parada têm maior incidência.</p>
+          <div class="quiz-options" data-question="q2">
+            <button class="quiz-btn" data-value="no" data-question="q2">✅ Não, área urbana limpa</button>
+            <button class="quiz-btn" data-value="sometimes" data-question="q2">⚠️ Às vezes visita</button>
+            <button class="quiz-btn" data-value="yes" data-question="q2">❌ Sim, frequentemente</button>
+          </div>
+        </div>
+
+        <!-- Questão 3 -->
+        <div class="quiz-card animate-in" style="--delay:0.3s">
+          <span class="quiz-num">03</span>
+          <h3 class="quiz-question">Seu pet já foi testado para dirofilariose?</h3>
+          <p class="quiz-hint">O exame de antígeno detecta vermes adultos com alta precisão.</p>
+          <div class="quiz-options" data-question="q3">
+            <button class="quiz-btn" data-value="yes" data-question="q3">✅ Sim, resultado negativo</button>
+            <button class="quiz-btn" data-value="old" data-question="q3">⚠️ Sim, faz mais de 1 ano</button>
+            <button class="quiz-btn" data-value="no" data-question="q3">❌ Nunca foi testado</button>
+          </div>
+        </div>
+
+        <!-- Questão 4 -->
+        <div class="quiz-card animate-in" style="--delay:0.4s">
+          <span class="quiz-num">04</span>
+          <h3 class="quiz-question">Seu pet passa tempo ao ar livre (especialmente ao anoitecer)?</h3>
+          <p class="quiz-hint">Mosquitos são mais ativos no período noturno.</p>
+          <div class="quiz-options" data-question="q4">
+            <button class="quiz-btn" data-value="no" data-question="q4">✅ Fica principalmente em casa</button>
+            <button class="quiz-btn" data-value="sometimes" data-question="q4">⚠️ Passeios ocasionais</button>
+            <button class="quiz-btn" data-value="yes" data-question="q4">❌ Muito tempo fora</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Resultado -->
+      <div class="risk-result hidden" id="risk-result" role="status" aria-live="polite">
+        <div class="risk-gauge">
+          <div class="risk-gauge-fill" id="risk-gauge-fill"></div>
+        </div>
+        <div class="risk-badge" id="risk-badge">
+          <span class="risk-emoji" id="risk-emoji">🟢</span>
+          <div>
+            <p class="risk-label">Nível de risco</p>
+            <h3 class="risk-level" id="risk-level">Baixo</h3>
+          </div>
+        </div>
+        <p class="risk-message" id="risk-message"></p>
+        <button class="btn-secondary mt-16" id="reset-quiz">↺ Refazer teste</button>
+      </div>
+
+      <button class="btn-primary full-width mt-24" data-target="screen-prevention">
+        Ver prevenção →
+      </button>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       TELA 6 — PREVENÇÃO
+  ════════════════════════════════ -->
+  <section class="screen" id="screen-prevention">
+    <div class="screen-header green">
+      <button class="btn-back" data-target="screen-home" aria-label="Voltar">‹</button>
+      <h2>Prevenção</h2>
+    </div>
+
+    <div class="screen-body">
+      <p class="section-intro">A <strong>boa notícia</strong>: a dirofilariose é <em>100% prevenível</em> com as medidas certas!</p>
+
+      <div class="prevention-cards">
+
+        <div class="prev-card animate-in" style="--delay:0.1s">
+          <div class="prev-card-header">
+            <span class="prev-icon">💊</span>
+            <h3>Antiparasitários Preventivos</h3>
+          </div>
+          <p>A principal forma de prevenção é o uso de <strong>antiparasitários mensais</strong> prescritos por veterinário, como:</p>
+          <ul class="prev-list">
+            <li>Ivermectina oral</li>
+            <li>Milbemicina oxima</li>
+            <li>Moxidectina (spot-on ou injetável)</li>
+          </ul>
+          <div class="prev-badge">🗓️ Dose mensal obrigatória</div>
+        </div>
+
+        <div class="prev-card animate-in" style="--delay:0.2s">
+          <div class="prev-card-header">
+            <span class="prev-icon">🦟</span>
+            <h3>Controle de Mosquitos</h3>
+          </div>
+          <p>Reduza a exposição ao mosquito transmissor:</p>
+          <ul class="prev-list">
+            <li>Elimine água parada no ambiente</li>
+            <li>Use repelentes pet-safe</li>
+            <li>Instale telas nas janelas</li>
+            <li>Evite passeios noturnos</li>
+          </ul>
+          <div class="prev-badge">🏠 Ambiente seguro</div>
+        </div>
+
+        <div class="prev-card animate-in" style="--delay:0.3s">
+          <div class="prev-card-header">
+            <span class="prev-icon">🩺</span>
+            <h3>Consultas Regulares</h3>
+          </div>
+          <p>Visitas periódicas ao veterinário são fundamentais:</p>
+          <ul class="prev-list">
+            <li>Teste anual de antígeno</li>
+            <li>Avaliação cardiopulmonar</li>
+            <li>Ajuste da medicação preventiva</li>
+            <li>Checagem do status vacinal</li>
+          </ul>
+          <div class="prev-badge">📅 Ao menos 1× ao ano</div>
+        </div>
+
+      </div>
+
+      <!-- Lembrete mensal -->
+      <div class="reminder-box">
+        <div class="reminder-header">
+          <span>⏰</span>
+          <h3>Lembrete Mensal</h3>
+        </div>
+        <p id="reminder-status">Ative o lembrete para nunca esquecer a dose do antiparasitário!</p>
+        <button class="btn-primary full-width mt-16" id="btn-reminder">
+          🔔 Ativar lembrete mensal
+        </button>
+      </div>
+
+      <button class="btn-primary full-width mt-24" data-target="screen-vet">
+        Quando ir ao veterinário →
+      </button>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       TELA 7 — VETERINÁRIO
+  ════════════════════════════════ -->
+  <section class="screen" id="screen-vet">
+    <div class="screen-header coral">
+      <button class="btn-back" data-target="screen-home" aria-label="Voltar">‹</button>
+      <h2>Quando ir ao Veterinário</h2>
+    </div>
+
+    <div class="screen-body">
+      <div class="vet-urgent-box">
+        <div class="vet-urgent-icon">🚨</div>
+        <h3>Procure um veterinário <em>imediatamente</em> se seu pet apresentar:</h3>
+      </div>
+
+      <div class="urgent-symptoms">
+        <div class="urgent-item animate-in" style="--delay:0.1s">
+          <span class="urgent-icon">🤧</span>
+          <div>
+            <strong>Tosse persistente</strong>
+            <p>Especialmente após exercício ou à noite</p>
+          </div>
+        </div>
+        <div class="urgent-item animate-in" style="--delay:0.2s">
+          <span class="urgent-icon">😮‍💨</span>
+          <div>
+            <strong>Dificuldade para respirar</strong>
+            <p>Respiração acelerada, com esforço ou barulhenta</p>
+          </div>
+        </div>
+        <div class="urgent-item animate-in" style="--delay:0.3s">
+          <span class="urgent-icon">😴</span>
+          <div>
+            <strong>Cansaço extremo</strong>
+            <p>Recusa atividades que antes realizava normalmente</p>
+          </div>
+        </div>
+        <div class="urgent-item animate-in" style="--delay:0.4s">
+          <span class="urgent-icon">💫</span>
+          <div>
+            <strong>Desmaio ou colapso</strong>
+            <p>Perda de consciência, instabilidade ao andar</p>
+          </div>
+        </div>
+        <div class="urgent-item animate-in" style="--delay:0.5s">
+          <span class="urgent-icon">🫃</span>
+          <div>
+            <strong>Barriga inchada</strong>
+            <p>Acúmulo de líquido abdominal — sinal de doença avançada</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="vet-info-box animate-in" style="--delay:0.6s">
+        <h3>🔬 O que esperar na consulta</h3>
+        <p>O veterinário poderá solicitar:</p>
+        <ul class="vet-exam-list">
+          <li><strong>Teste de antígeno:</strong> detecta proteínas dos vermes adultos</li>
+          <li><strong>Exame de microfilárias:</strong> identifica larvas no sangue</li>
+          <li><strong>Radiografia torácica:</strong> avalia coração e pulmões</li>
+          <li><strong>Ecocardiograma:</strong> visualiza os vermes no coração</li>
+        </ul>
+      </div>
+
+      <div class="treatment-box animate-in" style="--delay:0.7s">
+        <h3>💉 Tratamento</h3>
+        <p>O tratamento da dirofilariose existe, mas é <strong>longo, caro e não isento de riscos</strong>. Por isso, a <strong>prevenção é sempre a melhor opção</strong>. O protocolo inclui repouso estrito e injeções de melarsoamina para eliminar os vermes adultos.</p>
+      </div>
+
+      <div class="final-cta">
+        <p>🐾 Cuide do coração do seu pet hoje mesmo.</p>
+        <button class="btn-primary full-width mt-16" data-target="screen-home">
+          Voltar ao início
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       BOTTOM NAV BAR
+  ════════════════════════════════ -->
+  <nav class="bottom-nav" aria-label="Navegação rápida">
+    <button class="bnav-btn active" data-target="screen-home" aria-label="Início">
+      <span>🏠</span><span class="bnav-label">Início</span>
+    </button>
+    <button class="bnav-btn" data-target="screen-symptoms" aria-label="Sintomas">
+      <span>🩺</span><span class="bnav-label">Sintomas</span>
+    </button>
+    <button class="bnav-btn" data-target="screen-risk" aria-label="Teste">
+      <span>📋</span><span class="bnav-label">Teste</span>
+    </button>
+    <button class="bnav-btn" data-target="screen-prevention" aria-label="Prevenção">
+      <span>🛡️</span><span class="bnav-label">Prevenir</span>
+    </button>
+    <button class="bnav-btn" data-target="screen-vet" aria-label="Veterinário">
+      <span>🏥</span><span class="bnav-label">Vet</span>
+    </button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
