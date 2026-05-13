@@ -31,7 +31,7 @@
       <div class="logo-badge">
         <span class="logo-icon">🐾</span>
       </div>
-      <h1 class="app-name">HeartCare<span class="accent">Pet</span></h1>
+      <h1 class="app-name">Dirofilariose <br><span class="accent">Causada por Dirofilaria immitis</span></h1>
       <p class="tagline">Proteja o coração do seu<br/><strong>melhor amigo</strong></p>
     </div>
 
@@ -65,7 +65,7 @@
       <button class="nav-card" data-target="screen-transmission" aria-label="Como é transmitida">
         <span class="nav-icon">🦟</span>
         <div class="nav-text">
-          <span class="nav-title">Transmissão</span>
+          <span class="nav-title">Ciclo</span>
           <span class="nav-sub">Como acontece</span>
         </div>
         <span class="nav-arrow">›</span>
@@ -103,6 +103,15 @@
         <div class="nav-text">
           <span class="nav-title">Veterinário</span>
           <span class="nav-sub">Quando buscar ajuda</span>
+        </div>
+        <span class="nav-arrow">›</span>
+      </button>
+
+      <button class="nav-card" data-target="screen-quiz" aria-label="Quiz de Conhecimento">
+        <span class="nav-icon">🧠</span>
+        <div class="nav-text">
+          <span class="nav-title">Quiz</span>
+          <span class="nav-sub">Teste seu conhecimento</span>
         </div>
         <span class="nav-arrow">›</span>
       </button>
@@ -176,6 +185,8 @@
     </div>
   </section>
 
+  
+
   <!-- ════════════════════════════════
        TELA 3 — TRANSMISSÃO
   ════════════════════════════════ -->
@@ -186,9 +197,94 @@
     </div>
 
     <div class="screen-body">
-      <p class="section-intro">O mosquito é o <strong>elo central</strong> na transmissão da dirofilariose. Veja como o ciclo funciona:</p>
+      <p class="section-intro">Toque em cada estágio para entender o ciclo completo da doença:</p>
 
-      <!-- Fluxo de transmissão -->
+      <!-- ── DIAGRAMA CIRCULAR INTERATIVO ── -->
+      <div class="cycle-diagram">
+
+        <!-- Anel + nós -->
+        <div class="cycle-ring-wrap">
+          <svg class="cycle-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Trilha cinza -->
+            <circle class="cycle-track" cx="150" cy="150" r="100"/>
+            <!-- Trilha animada (ativa) -->
+            <circle class="cycle-track-active" id="cycle-track-active" cx="150" cy="150" r="100"/>
+            <!-- Setas nos midpoints entre estágios (triângulos) -->
+            <!-- L1→L2  midpoint angle=-54°, apontando 36° -->
+            <polygon class="cycle-arrow" points="0,-7 6,5 -6,5"
+              transform="translate(208.8,69.1) rotate(36)"/>
+            <!-- L2→L3  midpoint angle=18°, apontando 108° -->
+            <polygon class="cycle-arrow" points="0,-7 6,5 -6,5"
+              transform="translate(245.1,181.0) rotate(108)"/>
+            <!-- L3→L4  midpoint angle=90°, apontando 180° -->
+            <polygon class="cycle-arrow" points="0,-7 6,5 -6,5"
+              transform="translate(150,250) rotate(180)"/>
+            <!-- L4→L5  midpoint angle=162°, apontando 252° -->
+            <polygon class="cycle-arrow" points="0,-7 6,5 -6,5"
+              transform="translate(54.9,181.0) rotate(252)"/>
+            <!-- L5→L1  midpoint angle=234°, apontando 324° -->
+            <polygon class="cycle-arrow" points="0,-7 6,5 -6,5"
+              transform="translate(91.2,69.1) rotate(324)"/>
+          </svg>
+
+          <!-- Nó L1 — topo (angle=-90°) → (50%, 16.7%) -->
+          <button class="cycle-node" style="left:50%;top:16.7%" data-stage="0" aria-label="Estágio L1">
+            <span class="cycle-node-emoji">🐕</span>
+            <span class="cycle-node-lbl">L1</span>
+          </button>
+          <!-- Nó L2 — direita-alta (angle=-18°) → (81.7%, 39.7%) -->
+          <button class="cycle-node" style="left:81.7%;top:39.7%" data-stage="1" aria-label="Estágio L2">
+            <span class="cycle-node-emoji">🦟</span>
+            <span class="cycle-node-lbl">L2</span>
+          </button>
+          <!-- Nó L3 — direita-baixa (angle=54°) → (69.7%, 77%) -->
+          <button class="cycle-node" style="left:69.7%;top:77%" data-stage="2" aria-label="Estágio L3">
+            <span class="cycle-node-emoji">🦟</span>
+            <span class="cycle-node-lbl">L3</span>
+          </button>
+          <!-- Nó L4 — esquerda-baixa (angle=126°) → (30.3%, 77%) -->
+          <button class="cycle-node" style="left:30.3%;top:77%" data-stage="3" aria-label="Estágio L4">
+            <span class="cycle-node-emoji">🐕</span>
+            <span class="cycle-node-lbl">L4</span>
+          </button>
+          <!-- Nó L5 — esquerda-alta (angle=198°) → (18.3%, 39.7%) -->
+          <button class="cycle-node" style="left:18.3%;top:39.7%" data-stage="4" aria-label="Estágio L5">
+            <span class="cycle-node-emoji">🫀</span>
+            <span class="cycle-node-lbl">L5</span>
+          </button>
+
+          <!-- Centro do anel -->
+          <div class="cycle-center" id="cycle-center">
+            <span class="cycle-center-icon" id="cycle-center-icon">🔄</span>
+            <span class="cycle-center-hint" id="cycle-center-hint">Toque<br>um estágio</span>
+          </div>
+        </div>
+
+        <!-- Painel de detalhes -->
+        <div class="cycle-detail" id="cycle-detail" aria-live="polite">
+          <div class="cycle-detail-empty" id="cycle-detail-empty">
+            <p>👆 Toque em <strong>L1 – L5</strong> para ver cada etapa do ciclo</p>
+          </div>
+          <div class="cycle-detail-card hidden" id="cycle-detail-card">
+            <div class="cycle-detail-header">
+              <span class="cycle-detail-emoji" id="cycle-detail-emoji"></span>
+              <div>
+                <span class="cycle-detail-badge" id="cycle-detail-badge"></span>
+                <h3 class="cycle-detail-title" id="cycle-detail-title"></h3>
+              </div>
+            </div>
+            <p class="cycle-detail-desc" id="cycle-detail-desc"></p>
+            <div class="cycle-detail-nav">
+              <button class="cycle-nav-btn" id="cycle-prev-btn" aria-label="Anterior">‹ Anterior</button>
+              <span class="cycle-nav-dots" id="cycle-nav-dots"></span>
+              <button class="cycle-nav-btn" id="cycle-next-btn" aria-label="Próximo">Próximo ›</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /cycle-diagram -->
+
+      <!-- Fluxo de transmissão (mantido abaixo como referência)
       <div class="flow-container">
 
         <div class="flow-step animate-in" style="--delay:0.1s">
@@ -292,7 +388,7 @@
       <button class="btn-primary full-width mt-24" data-target="screen-symptoms">
         Ver sintomas →
       </button>
-    </div>
+    </div> -->
   </section>
 
   <!-- ════════════════════════════════
@@ -644,7 +740,78 @@
   </section>
 
   <!-- ════════════════════════════════
-       BOTTOM NAV BAR
+       TELA 8 — QUIZ DE CONHECIMENTO
+  ════════════════════════════════ -->
+  <section class="screen" id="screen-quiz">
+    <div class="screen-header purple">
+      <button class="btn-back" data-target="screen-home" aria-label="Voltar">‹</button>
+      <h2>Quiz de Conhecimento</h2>
+    </div>
+
+    <div class="screen-body">
+
+      <!-- INTRO -->
+      <div id="kquiz-intro">
+        <div class="kquiz-intro-hero">🧠</div>
+        <h2 class="kquiz-intro-title">Você conhece a Dirofilariose?</h2>
+        <p class="kquiz-intro-text">Teste seus conhecimentos sobre a doença do coração que afeta cães e gatos. São <strong>8 perguntas</strong> baseadas  em fontes confiáveis.</p>
+        <div class="kquiz-stats">
+          <div class="kquiz-stat">
+            <span class="kquiz-stat-num">8</span>
+            <span class="kquiz-stat-label">Perguntas</span>
+          </div>
+          <div class="kquiz-stat">
+            <span class="kquiz-stat-num">~3</span>
+            <span class="kquiz-stat-label">Minutos</span>
+          </div>
+          <div class="kquiz-stat">
+            <span class="kquiz-stat-num">4</span>
+            <span class="kquiz-stat-label">Níveis</span>
+          </div>
+        </div>
+        <button class="btn-primary full-width mt-24" id="kquiz-start-btn">Começar Quiz 🚀</button>
+      </div>
+
+      <!-- QUESTÃO (conteúdo injetado via JS) -->
+      <div id="kquiz-question" class="hidden">
+        <div class="kquiz-progress-header">
+          <span id="kquiz-progress-label">Pergunta 1 de 8</span>
+          <span id="kquiz-score-label">✅ 0 corretas</span>
+        </div>
+        <div class="kquiz-progress-bar">
+          <div class="kquiz-progress-fill" id="kquiz-progress-fill"></div>
+        </div>
+        <div class="kquiz-q-emoji" id="kquiz-q-emoji"></div>
+        <p class="kquiz-q-text" id="kquiz-q-text"></p>
+        <div class="kquiz-options" id="kquiz-options"></div>
+        <div class="kquiz-explanation hidden" id="kquiz-explanation">
+          <p class="kquiz-explanation-title" id="kquiz-explanation-title"></p>
+          <p class="kquiz-explanation-text" id="kquiz-explanation-text"></p>
+        </div>
+        <button class="btn-primary full-width mt-16 hidden" id="kquiz-next-btn"></button>
+      </div>
+
+      <!-- RESULTADO -->
+      <div id="kquiz-result" class="hidden">
+        <div class="kquiz-result-emoji" id="kquiz-result-emoji"></div>
+        <div class="kquiz-result-badge" id="kquiz-result-badge"></div>
+        <p class="kquiz-result-score" id="kquiz-result-score"></p>
+        <p class="kquiz-result-desc" id="kquiz-result-desc"></p>
+        <div class="kquiz-result-bar-wrap">
+          <div class="kquiz-result-bar-bg">
+            <div class="kquiz-result-bar-fill" id="kquiz-result-bar-fill"></div>
+          </div>
+          <span class="kquiz-result-pct" id="kquiz-result-pct"></span>
+        </div>
+        <div class="kquiz-resume-grid" id="kquiz-resume-grid"></div>
+        <button class="btn-primary full-width mt-24" id="kquiz-reset-btn">↺ Tentar Novamente</button>
+        <button class="btn-secondary mt-16" data-target="screen-home">🏠 Voltar ao Início</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
   ════════════════════════════════ -->
   <nav class="bottom-nav" aria-label="Navegação rápida">
     <button class="bnav-btn active" data-target="screen-home" aria-label="Início">
@@ -661,6 +828,9 @@
     </button>
     <button class="bnav-btn" data-target="screen-vet" aria-label="Veterinário">
       <span>🏥</span><span class="bnav-label">Vet</span>
+    </button>
+    <button class="bnav-btn" data-target="screen-quiz" aria-label="Quiz">
+      <span>🧠</span><span class="bnav-label">Quiz</span>
     </button>
   </nav>
 
